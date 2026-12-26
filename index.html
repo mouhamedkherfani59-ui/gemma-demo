@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Puter.js Gemma Demo</title>
+  <script src="https://js.puter.com/v2/"></script>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+  <h2>Gemma 4 31B — Free API via Puter.js</h2>
+
+  <textarea id="prompt" rows="5" style="width:100%;" placeholder="Type your question here..."></textarea>
+  <br><br>
+
+  <button onclick="runGemma()">Run Gemma</button>
+
+  <h3>Response:</h3>
+  <pre id="output" style="white-space: pre-wrap; background:#f0f0f0; padding:10px;"></pre>
+
+  <script>
+    async function runGemma() {
+      const prompt = document.getElementById("prompt").value;
+      const output = document.getElementById("output");
+      output.textContent = "Loading...";
+
+      try {
+        const response = await puter.ai.chat(prompt, {
+          model: "google/gemma-4-31b-it"
+        });
+
+        // FIX: Gemma returns an object → extract the text
+        output.textContent = response.output_text;
+      } catch (err) {
+        output.textContent = "Error: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
