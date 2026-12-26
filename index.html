@@ -27,8 +27,9 @@
           model: "google/gemma-4-31b-it"
         });
 
-        // FIX: Gemma returns an object → extract the text
-        output.textContent = response.output_text;
+        // FIXED: Gemma returns message.content
+        output.textContent = response.message.content;
+
       } catch (err) {
         output.textContent = "Error: " + err;
       }
